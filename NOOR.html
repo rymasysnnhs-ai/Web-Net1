@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WebiNet</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma;
+}
+
+body{
+background:#f5fcff;
+color:#333;
+}
+
+/* الهيدر */
+
+header{
+background:#bdeaff;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:35px;
+font-weight:bold;
+color:#008cc7;
+}
+
+nav a{
+text-decoration:none;
+margin:10px;
+color:#006b99;
+font-size:18px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:white;
+}
+
+/* الأقسام */
+
+section{
+padding:80px 20px;
+min-height:100vh;
+}
+
+.hero{
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+color:#0095d4;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+line-height:2;
+width:80%;
+margin:auto;
+}
+
+/* الصناديق */
+
+.box{
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+line-height:2;
+}
+
+/* البحث مثل جوجل */
+
+.google-search{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+margin-top:50px;
+}
+
+.search-box{
+width:70%;
+position:relative;
+}
+
+.search-box input{
+width:100%;
+padding:18px 25px;
+border-radius:50px;
+border:2px solid #bdeaff;
+font-size:20px;
+outline:none;
+background:white;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.search-box input:focus{
+border-color:#0095d4;
+}
+
+.search-results{
+background:white;
+width:100%;
+margin-top:10px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+display:none;
+position:absolute;
+z-index:999;
+}
+
+.search-item{
+padding:15px 20px;
+cursor:pointer;
+font-size:18px;
+border-bottom:1px solid #eee;
+}
+
+.search-item:hover{
+background:#eef9ff;
+}
+
+/* المنتجات */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.product{
+background:white;
+padding:20px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.product img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.product h3{
+margin:15px 0;
+color:#0095d4;
+}
+
+.btn{
+background:#7fd8ff;
+padding:14px 30px;
+border:none;
+border-radius:15px;
+font-size:18px;
+cursor:pointer;
+margin-top:15px;
+}
+
+.btn:hover{
+background:#4cc8ff;
+}
+
+/* السلة */
+
+.cart-box{
+background:white;
+padding:30px;
+border-radius:20px;
+margin-top:40px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#eef9ff;
+padding:15px;
+margin-top:10px;
+border-radius:10px;
+}
+
+/* التواصل */
+
+input, textarea{
+width:100%;
+padding:14px;
+margin-top:15px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+.social{
+display:flex;
+gap:20px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.social a{
+text-decoration:none;
+background:#bdeaff;
+padding:15px 25px;
+border-radius:15px;
+font-weight:bold;
+color:#006b99;
+}
+
+.contact-info{
+background:#eef9ff;
+padding:20px;
+margin-top:20px;
+border-radius:15px;
+line-height:2;
+font-size:18px;
+}
+
+footer{
+background:#bdeaff;
+text-align:center;
+padding:20px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">WebiNet</div>
+
+<nav>
+
+<a href="#home">الرئيسية</a>
+<a href="#about">من نحن</a>
+<a href="#products">المنتجات</a>
+<a href="#cart">السلة</a>
+<a href="#contact">اتصل بنا</a>
+<a href="#social">التواصل الاجتماعي</a>
+
+</nav>
+
+</header>
+
+<!-- الرئيسية -->
+
+<section id="home" class="hero">
+
+<h1>مرحباً بكم في WebiNet</h1>
+
+<p>
+
+شركة ويب نت متخصصة ببيع الأجهزة الإلكترونية الحديثة والتكنولوجيا الذكية بأفضل الأسعار وأعلى جودة.
+
+</p>
+
+<!-- البحث مثل جوجل -->
+
+<div class="google-search">
+
+<div class="search-box">
+
+<input type="text"
+id="searchInput"
+placeholder="ابحث في WebiNet...">
+
+<div class="search-results" id="searchResults"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- من نحن -->
+
+<section id="about">
+
+<div class="box">
+
+<h2 style="color:#0095d4;">من نحن</h2>
+
+<p>
+
+شركة إلكترونية أردنية متخصصة ببيع الأجهزة الإلكترونية الحديثة بأسعار مميزة وخدمة ممتازة.
+
+</p>
+
+<br>
+
+<h2 style="color:#0095d4;">الرؤية</h2>
+
+<p>
+
+أن نصبح من أفضل متاجر التكنولوجيا في العالم العربي.
+
+</p>
+
+<br>
+
+<h2 style="color:#0095d4;">الرسالة</h2>
+
+<p>
+
+تقديم أجهزة إلكترونية أصلية وخدمة احترافية لجميع العملاء.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- المنتجات -->
+
+<section id="products">
+
+<h2 style="text-align:center;color:#0095d4;font-size:40px;">
+المنتجات الإلكترونية
+</h2>
+
+<div class="products" id="productsContainer">
+
+<div class="product" data-name="هاتف خلوي">
+
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+
+<h3>هاتف خلوي</h3>
+
+<p>السعر: 450 دينار</p>
+
+<button class="btn" onclick="addToCart('هاتف خلوي',450)">
+إضافة للسلة
+</button>
+
+</div>
+
+<div class="product" data-name="حاسوب محمول">
+
+<img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8">
+
+<h3>حاسوب محمول</h3>
+
+<p>السعر: 700 دينار</p>
+
+<button class="btn" onclick="addToCart('حاسوب محمول',700)">
+إضافة للسلة
+</button>
+
+</div>
+
+<div class="product" data-name="جهاز لوحي">
+
+<img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04">
+
+<h3>جهاز لوحي</h3>
+
+<p>السعر: 300 دينار</p>
+
+<button class="btn" onclick="addToCart('جهاز لوحي',300)">
+إضافة للسلة
+</button>
+
+</div>
+
+<div class="product" data-name="إكسسوارات إلكترونية">
+
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+
+<h3>إكسسوارات إلكترونية</h3>
+
+<p>السعر: 50 دينار</p>
+
+<button class="btn" onclick="addToCart('إكسسوارات إلكترونية',50)">
+إضافة للسلة
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- السلة -->
+
+<section id="cart">
+
+<div class="cart-box">
+
+<h2 style="color:#0095d4;">سلة المشتريات</h2>
+
+<div id="cartItems"></div>
+
+<h3 style="margin-top:20px;">
+المجموع: <span id="totalPrice">0</span> دينار
+</h3>
+
+<button class="btn" onclick="clearCart()">
+حذف جميع المنتجات
+</button>
+
+<button class="btn" onclick="confirmPurchase()">
+تأكيد الشراء
+</button>
+
+</div>
+
+</section>
+
+<!-- اتصل بنا -->
+
+<section id="contact">
+
+<div class="box">
+
+<h2 style="color:#0095d4;">اتصل بنا</h2>
+
+<input type="text" placeholder="الاسم">
+
+<input type="email" placeholder="البريد الإلكتروني">
+
+<textarea rows="6" placeholder="اكتب رسالتك"></textarea>
+
+<button class="btn">
+إرسال
+</button>
+
+<div class="contact-info">
+
+<p>📞 الهاتف: 0791234567</p>
+
+<p>☎️ الهاتف الأرضي: 065551234</p>
+
+<p>📍 عمان - الأردن</p>
+
+<p>📧 webinet@gmail.com</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- التواصل الاجتماعي -->
+
+<section id="social">
+
+<div class="box">
+
+<h2 style="color:#0095d4;">
+التواصل الاجتماعي
+</h2>
+
+<div class="social">
+
+<a href="https://instagram.com" target="_blank">
+Instagram
+</a>
+
+<a href="https://wa.me/962791234567" target="_blank">
+WhatsApp
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+جميع الحقوق محفوظة © WebiNet 2026
+
+</footer>
+
+<script>
+
+/* السلة */
+
+let cart = [];
+let total = 0;
+
+function addToCart(product, price){
+
+cart.push({product, price});
+
+total += price;
+
+displayCart();
+
+}
+
+function displayCart(){
+
+let cartItems = document.getElementById("cartItems");
+
+cartItems.innerHTML = "";
+
+cart.forEach((item,index)=>{
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<span>${item.product} - ${item.price} دينار</span>
+
+<button class="btn" onclick="removeItem(${index},${item.price})">
+حذف
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("totalPrice").innerText = total;
+
+}
+
+function removeItem(index, price){
+
+cart.splice(index,1);
+
+total -= price;
+
+displayCart();
+
+}
+
+function clearCart(){
+
+cart = [];
+total = 0;
+
+displayCart();
+
+}
+
+function confirmPurchase(){
+
+if(cart.length === 0){
+
+alert("السلة فارغة");
+
+}else{
+
+alert("تم تأكيد الشراء بنجاح ✅");
+
+cart = [];
+total = 0;
+
+displayCart();
+
+}
+
+}
+
+/* البحث مثل جوجل */
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+const products = [
+"هاتف خلوي",
+"حاسوب محمول",
+"جهاز لوحي",
+"إكسسوارات إلكترونية"
+];
+
+searchInput.addEventListener("keyup", function(){
+
+let input = searchInput.value.toLowerCase();
+
+searchResults.innerHTML = "";
+
+if(input === ""){
+
+searchResults.style.display = "none";
+
+showAllProducts();
+
+return;
+
+}
+
+let filtered = products.filter(product =>
+product.toLowerCase().includes(input)
+);
+
+filtered.forEach(item => {
+
+let div = document.createElement("div");
+
+div.classList.add("search-item");
+
+div.innerHTML = "🔍 " + item;
+
+div.onclick = function(){
+
+searchInput.value = item;
+
+searchResults.style.display = "none";
+
+filterProducts(item);
+
+};
+
+searchResults.appendChild(div);
+
+});
+
+searchResults.style.display = "block";
+
+filterProducts(input);
+
+});
+
+function filterProducts(searchText){
+
+let allProducts = document.querySelectorAll(".product");
+
+allProducts.forEach(product => {
+
+let name = product.getAttribute("data-name").toLowerCase();
+
+if(name.includes(searchText.toLowerCase())){
+
+product.style.display = "block";
+
+}else{
+
+product.style.display = "none";
+
+}
+
+});
+
+}
+
+function showAllProducts(){
+
+let allProducts = document.querySelectorAll(".product");
+
+allProducts.forEach(product => {
+
+product.style.display = "block";
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
